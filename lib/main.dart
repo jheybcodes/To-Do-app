@@ -1,6 +1,7 @@
 // ignore_for_file: sized_box_for_whitespace
 
 import 'package:flutter/material.dart';
+import 'package:to_do_app/pages/to_do_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,35 +15,16 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home:Scaffold(drawer: Drawer(
-        backgroundColor: Colors.black,
-        child: ListView(
-          scrollDirection: Axis.vertical,
-          children: [
-           Icon(Icons.favorite,
-           color: Colors.white,),
-
-          ],
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: 
+        Colors.green,
+        surface: Colors.pink[50]
+        //surface: Colors.pink[100],
         ),
+        
       ),
-        backgroundColor: const Color.fromARGB(255, 32, 28, 29),
-        appBar: AppBar(
-          backgroundColor: Colors.black,
-          title: Center(
-            child: Text("To-Do UwU",
-            style: TextStyle(
-              color: const Color.fromARGB(255, 225, 224, 224),
-              fontSize: 30,
-              fontWeight: FontWeight(700)
-            ),),
-          ),
-        ),
-        bottomNavigationBar: NavigationBar(destinations: [
-          NavigationDestination(icon: Icon(Icons.mail), label: "inbox"),
-          NavigationDestination(icon: Icon(Icons.home), label: "home"),
-          NavigationDestination(icon: Icon(Icons.chat), label:"messages")
-        ]),
-      )
+      home: ToDoPage(),
     );
   }
 }
